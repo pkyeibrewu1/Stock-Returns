@@ -55,15 +55,31 @@ class PortFolio_Analyzer:
     def __init__(self,stocks):
         self.stocks = stocks
 
-portfolio = PortFolio_Analyzer([stock_A, stock_B])
+    def analyze_stocks(self):
+        for stock in self.stocks:
+            stock.calculate()
+            average = stock.average()
+            print(average)
 
-stock = StockAnalyzer([100, 105, 102, 110])
+
+stock_A = StockAnalyzer([100, 105, 102, 110])
 stock_B = StockAnalyzer([100, 105, 103, 110])
-stock.calculate()
-print(f"Average: {stock.average():.2%}")
-print(f"Best: {stock.best_return():.2%}")
-print(f"Worst: {stock.worst_return():.2%}")
-print(f"Cummulative stock return is: {stock.cumulative_return():.2%}")
-print(f"Volatility is: {stock.volatility():.2%}")
 
+stock_A.calculate()
+stock_B.calculate()
+portfolio = PortFolio_Analyzer([stock_A, stock_B])
+portfolio.analyze_stocks()
 
+print(f"Average: {stock_A.average():.2%}")
+print(f"Best: {stock_A.best_return():.2%}")
+print(f"Worst: {stock_A.worst_return():.2%}")
+print(f"Cummulative stock return is: {stock_A.cumulative_return():.2%}")
+print(f"Volatility is: {stock_A.volatility():.2%}")
+
+print()
+
+print(f"Average: {stock_B.average():.2%}")
+print(f"Best: {stock_B.best_return():.2%}")
+print(f"Worst: {stock_B.worst_return():.2%}")
+print(f"Cummulative stock return is: {stock_B.cumulative_return():.2%}")
+print(f"Volatility is: {stock_B.volatility():.2%}")
