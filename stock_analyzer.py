@@ -1,4 +1,4 @@
-
+from math import sqrt
 class StockAnalyzer:
     def __init__(self, prices):
         self.prices = prices
@@ -40,7 +40,18 @@ class StockAnalyzer:
         return (last - first)/first
 
     def volatility(self):   
-        
+        average = self.average()
+        returns_stored = self.returns
+        self.squared_differences = []
+        for i in returns_stored:
+            total = (i - average) ** 2
+            self.squared_differences.append(total)
+
+        averages = sum(self.squared_differences)
+        counts = len(self.squared_differences)
+
+        variances = averages/counts
+        return sqrt(variances)    
 
 
 stock = StockAnalyzer([100, 105, 102, 110])
@@ -53,3 +64,5 @@ print(f"Average: {stock.average():.2%}")
 print(f"Best: {stock.best_return():.2%}")
 print(f"Worst: {stock.worst_return():.2%}")
 print(f"Cummulative stock return is: {stock.cumulative_return():.2%}")
+print(f"Volatility is: {stock.volatility():.2%}")
+
