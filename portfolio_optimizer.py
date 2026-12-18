@@ -1,0 +1,42 @@
+import yfinance as yf
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+
+ticker_symbols = ["AAPL", "MSFT", "NVDA", "JPM", "GS", "XOM", "UNH", "GLD", "SPY"]
+
+raw_data = yf.download(ticker_symbols,start="2021-01-01",end="2026-12-01")
+prices = raw_data['Close']
+returns = prices.pct_change().dropna()
+
+annual_expected = returns.mean() * 252
+annual_covariance = returns.cov() * 252
+weight = np.array([1/9] * 9)
+
+portfolio_return = np.sum(weight * annual_expected)
+portfolio_volatility = np.sqrt(weight.T @ annual_covariance @ weight)
+
+print(returns.head())
+print(returns.shape)
+print(f"Equal-Weight Return: {portfolio_return:.2%}")
+print(f"Equal-Weight Volatility: {portfolio_volatility:.2%}")
+
+sim_returns = []
+sim_volatilities =[]
+sim_sharpes = []
+
+for i in range(10000):
+    random_weights = np.random.random(9)
+    random_weights = random_weights / np.sum(random_weights)
+
+    port_return = np.sum(random_weights * annual_expected)
+    sim_returns.append(port_return)
+
+    port_volatility = np.sqrt(random_weights.T @ annual_covariance @ random_weights)
+    sim_volatilities.append(port_volatility)
+
+    port_sharpe = (port_return - 0.04) / port_volatility
+    sim_sharpes.append(port_sharpe)
+
+print(len(sim_returns))
