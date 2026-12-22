@@ -40,3 +40,9 @@ for i in range(10000):
     sim_sharpes.append(port_sharpe)
 
 print(len(sim_returns))
+plt.scatter(sim_volatilities,sim_returns,c=sim_sharpes,cmap='viridis',alpha=0.5)
+plt.colorbar(label='Sharpe Ratio')
+plt.xlabel('Annualized Volatility')
+plt.ylabel('Annualized Return')
+plt.title('Markowitz Efficient Frontier (10,000 Simulated Portfolios)')
+plt.show()
