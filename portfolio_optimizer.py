@@ -2,6 +2,7 @@ import yfinance as yf
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
+from scipy.optimize import minimize
 
 
 ticker_symbols = ["AAPL", "MSFT", "NVDA", "JPM", "GS", "XOM", "UNH", "GLD", "SPY"]
@@ -13,6 +14,11 @@ returns = prices.pct_change().dropna()
 annual_expected = returns.mean() * 252
 annual_covariance = returns.cov() * 252
 weight = np.array([1/9] * 9)
+def neg_sharpe(weights):
+    port_return = np.sum(weights * annual_expected)
+    port_volatility = np.sqrt(weights.T @ annual_covariance @ weights)
+    return -(port_return - 0.04) / port_volatility
+
 
 portfolio_return = np.sum(weight * annual_expected)
 portfolio_volatility = np.sqrt(weight.T @ annual_covariance @ weight)
@@ -40,6 +46,11 @@ for i in range(10000):
     sim_sharpes.append(port_sharpe)
 
 print(len(sim_returns))
+constraints = {'type': 'eq', 'fun': lambda w: np.sum(w) - 1}
+bounds = tuple((0, 1) for _ in range(9))
+opt_result = minimize(neg_sharpe, weight, method='SLSQP', bounds=bounds, constraints=constraints)
+
+
 plt.scatter(sim_volatilities,sim_returns,c=sim_sharpes,cmap='viridis',alpha=0.5)
 plt.colorbar(label='Sharpe Ratio')
 plt.xlabel('Annualized Volatility')
