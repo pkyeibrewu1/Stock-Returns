@@ -66,3 +66,33 @@ plt.xlabel('Annualized Volatility')
 plt.ylabel('Annualized Return')
 plt.title('Markowitz Efficient Frontier (10,000 Simulated Portfolios)')
 plt.show()
+
+
+train_returns = returns.loc['2021-01-01':'2024-12-31']
+test_returns = returns.loc['2025-01-01': '2026-12-01']
+train_expected = train_returns.mean() * 252
+train_cov = train_returns.cov() * 252
+
+def train_neg_sharpe(weights):
+    port_return = np.sum(weights * train_expected)
+    port_volatility = np.sqrt(weights.T @ train_cov @ weights)
+    return -(port_return - 0.04) / port_volatility
+
+opt_result = minimize(train_neg_sharpe, weight, method='SLSQP',bounds=bounds, constraints=constraints)
+train_opt_weights = opt_result.x
+test_opt_daily = test_returns @ train_opt_weights
+test_eq_daily = test_returns @ weight
+test_spy_daily = test_returns['SPY']
+opt_growth = (1 + test_opt_daily).cumprod() * 10000
+eq_growth  = (1 + test_eq_daily).cumprod() * 10000
+spy_growth =  (1 + test_spy_daily).cumprod() * 10000
+
+plt.figure(figsize=(10,6))
+plt.plot(opt_growth, label='Max Sharpe Portfolio')
+plt.plot(eq_growth, label='Equal-Weight Portfolio')
+plt.plot(spy_growth, label='S&P 500 (SPY)')
+plt.title('Out-of-Sample Backtest: $10,000 Growth (2025–2026)')
+plt.ylabel('Portfolio Value ($)')
+plt.legend()
+plt.grid(True)
+plt.show()
