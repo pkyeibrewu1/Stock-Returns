@@ -49,9 +49,18 @@ print(len(sim_returns))
 constraints = {'type': 'eq', 'fun': lambda w: np.sum(w) - 1}
 bounds = tuple((0, 1) for _ in range(9))
 opt_result = minimize(neg_sharpe, weight, method='SLSQP', bounds=bounds, constraints=constraints)
+opt_weights = opt_result.x
 
+for ticker, w in zip(returns.columns,opt_weights):
+    print(ticker)
+    print(f"{w:.2%}")
+
+opt_return = np.sum(opt_weights * annual_expected)
+opt_volatility = np.sqrt(opt_weights.T @ annual_covariance@ opt_weights)
 
 plt.scatter(sim_volatilities,sim_returns,c=sim_sharpes,cmap='viridis',alpha=0.5)
+plt.scatter(opt_volatility, opt_return, color='red', marker='*', s=300, label='Max Sharpe Portfolio')
+plt.legend()
 plt.colorbar(label='Sharpe Ratio')
 plt.xlabel('Annualized Volatility')
 plt.ylabel('Annualized Return')
