@@ -96,3 +96,5 @@ plt.ylabel('Portfolio Value ($)')
 plt.legend()
 plt.grid(True)
 plt.show()
+
+print(opt_growth.iloc[-1], eq_growth.iloc[-1], spy_growth.iloc[-1])
