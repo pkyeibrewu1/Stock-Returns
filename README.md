@@ -31,11 +31,11 @@ Modern Portfolio Theory demonstrates that combining assets with low or negative 
 
 ### Markowitz Efficient Frontier (10,000 Simulated Portfolios)
 
-![Markowitz Efficient Frontier](Stock-Returns/efficient-frontier.png)
+![Markowitz Efficient Frontier](https://github.com/pkyeibrewu1/Stock-Returns/blob/main/efficient-frontier.png)
 
 ### Out-of-Sample Backtest: $10,000 Growth (2025–2026)
 
-![Out-of-Sample Backtest](Stock-Returns/backtest-result.png)
+![Out-of-Sample Backtest](https://github.com/pkyeibrewu1/Stock-Returns/blob/main/backtest-result.png)
 
 ---
 
