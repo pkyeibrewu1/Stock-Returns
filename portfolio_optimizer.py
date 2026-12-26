@@ -1,10 +1,12 @@
+#import all needed libraries
 import yfinance as yf
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy.optimize import minimize
 
-
+#Define list with names of the stocks needed:
+#Apple, Microsoft, Nvidia, Jp Morgan, Goldman Sachs, Exxon Mobile, United Health, SPDR Gold, S&P 500
 ticker_symbols = ["AAPL", "MSFT", "NVDA", "JPM", "GS", "XOM", "UNH", "GLD", "SPY"]
 
 raw_data = yf.download(ticker_symbols,start="2021-01-01",end="2026-12-01")
