@@ -9,12 +9,16 @@ from scipy.optimize import minimize
 #Apple, Microsoft, Nvidia, Jp Morgan, Goldman Sachs, Exxon Mobile, United Health, SPDR Gold, S&P 500
 ticker_symbols = ["AAPL", "MSFT", "NVDA", "JPM", "GS", "XOM", "UNH", "GLD", "SPY"]
 
+#download the data from yahoofinance, using the ticker symbols list, the starting date and end date.
 raw_data = yf.download(ticker_symbols,start="2021-01-01",end="2026-12-01")
 prices = raw_data['Close']
 returns = prices.pct_change().dropna()
 
+#calculate the annual mean and covariance
 annual_expected = returns.mean() * 252
 annual_covariance = returns.cov() * 252
+
+#creating a portfolio splitting money equal across 9 stocks
 weight = np.array([1/9] * 9)
 def neg_sharpe(weights):
     port_return = np.sum(weights * annual_expected)
